@@ -1,0 +1,761 @@
+/* css pagine biografie*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Garamond', serif;
+}
+
+/* NAVBAR */
+header {
+  position: absolute; 
+  top: 20px;
+  left: 20px;          /* logo a sinistra */
+  right: 90px;         /* nav a destra */
+  display: flex;
+  justify-content: space-between; /* logo a sinistra, nav a destra */
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px; /* spazio tra voci */
+}
+
+/* Colore normale */
+nav ul li a {
+  text-decoration: none;
+  font-size: 32px;
+  color: white; /* colore di base */
+  transition: color 0.3s ease; /* rende la transizione più morbida */
+}
+
+/* Colore al passaggio del mouse */
+nav ul li a:hover {
+  color: #FFD700; /* oro */
+}
+
+/* IMMAGINE PRINCIPALE */
+.hero img {
+  width: 100%;
+  height: 100vh;       /* copre tutto lo schermo */
+  object-fit: cover;   /* mantiene proporzioni */
+  display: block;
+}
+
+/* MEDIA QUERIES PER RESPONSIVE */
+@media (max-width: 1024px) {
+  nav ul {
+    gap: 25px;
+  }
+  
+  nav ul li a {
+    font-size: 28px;
+  }
+
+  header {
+    top: 15px;
+    right: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    gap: 20px;
+    flex-direction: column;
+    background: rgba(0,0,0,0.5); /* menu overlay */
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    display: none; 
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  nav ul li a {
+    font-size: 24px;
+  }
+
+  header {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  nav ul li a {
+    font-size: 20px;
+  }
+
+  header {
+    top: 5px;
+    right: 5px;
+  }
+}
+/* Contenitore centrale */
+.content {
+  width: 936px;          /* larghezza da design */
+  max-width: 90%;        /* su schermi piccoli diventa fluido */
+  margin: 40px auto;     /* centrato rispetto alla pagina */
+  text-align: left;      /* testi allineati a sinistra */
+}
+
+/* Paragrafo */
+.content p {
+  font-size: 32px;       /* grandezza del font da design */
+  line-height: 1.6;      /* spaziatura tra le righe */
+  margin-bottom: 20px;   /* spazio sotto al testo */
+  color: #000;           /* */
+}
+.img-sotto {
+  width: 772px;
+  height: 434px;
+  max-width: 100%;
+  object-fit: cover;
+  display: block;
+  margin-top: 20px;    /* spazio sopra l'immagine */
+  margin-bottom: 40px; /* spazio sotto l'immagine, fa scendere il testo */
+}
+
+/* --- Responsività --- */
+@media (max-width: 768px) {
+  .content {
+    width: 100%;         /* occupa tutto lo schermo */
+    max-width: 95%;      /* margini laterali */
+  }
+
+  .content p {
+    font-size: 20px;     /* testo più piccolo sui telefoni */
+    line-height: 1.4;
+  }
+
+  .img-sotto {
+    width: 100%;         /* immagine  adatta al contenitore */
+    height: auto;        /* mantiene proporzioni */
+  }
+}
+
+
+.content h3 {
+  font-size: 18px;      /* più piccolo del testo principale */
+  font-weight: normal;  /* non troppo pesante */
+  color: #333;          /* grigio scuro, più morbido del nero */
+  margin-top: -20px;    /* lo avvicina all'immagine sopra */
+  margin-bottom: 30px;  /* spazio sotto per separarlo dal testo */
+  font-style: italic;   /* opzionale, se vuoi effetto didascalia */
+}
+
+/* SEZIONE RETTANGOLO GIALLO prima del footer */
+.callout {
+  background-color: #DDDBA6; /* giallo */
+  width: 100%;
+  padding: 40px 20px; /* spazio interno */
+  display: flex;
+  justify-content: center;
+}
+
+.callout-container {
+  display: flex;
+  align-items: center;
+  max-width: 1140px; /* limite massimo */
+  width: 100%;
+  gap: 40px; /* spazio tra immagine e testo */
+  flex-wrap: wrap; /* responsività */
+}
+
+/* IMMAGINE */
+.callout-container img {
+  width: 475px;
+  max-width: 100%; /* per non uscire dal contenitore */
+  height: auto;
+  border-radius: 4px;
+ margin-left: -99px; /* per spostare l'immagine più a sinistra */
+}
+
+/* TESTO */
+.callout-text {
+  flex: 1; /* prende lo spazio rimanente */
+}
+
+.callout-text p {
+ font-family: 'EB Garamond', Garamond, serif;
+  font-size: 36px;
+  line-height: 1.4;
+  color: black;
+}
+
+.callout-text a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.callout-text a:hover {
+  color: darkred; /* cambia colore al passaggio del mouse , se non ti piace lo cambiamo */
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .callout-container {
+    flex-direction: column; /* immagine sopra, testo sotto */
+    text-align: center;
+  }
+
+  .callout-container img {
+    margin-bottom: 20px;
+  }
+
+  .callout-text p {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .callout-text p {
+    font-size: 18px;
+  }
+}
+
+/* Reset base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+ font-family: 'EB Garamond', Garamond, serif;
+}
+
+/* NAVBAR */
+header {
+  position: absolute;
+  top: 20px;
+  right: 90px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px; /* spazio tra voci */
+}
+
+
+
+
+
+
+
+
+/*HEADER PAGINA HOME*/
+header {
+  background-color: white;   /* fa vedere il rettangolo bianco */
+}
+nav ul li a {
+  text-decoration: none;
+  font-size: 32px;
+  color: rgb(0, 0, 0); /* colore di base */
+  transition: color 0.3s ease; /* transizione più morbida */
+}
+
+/* Colore al passaggio del mouse */
+nav ul li a:hover {
+  color: #FFD700; /* oro */
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  margin-top: 90px;    /* spinge l’immagine in basso*/
+  
+}
+
+/* Rettangolo giallo */
+.rettangolo-giallo {
+  width: 100%;                 /* occupa tutta la larghezza della pagina */
+  height: 638px;               /* altezza fissa da design */
+  background-color: #FFFDCA;   /* giallo chiaro */
+  display: flex;               /* uso flex per centrare */
+  justify-content: center;     /* orizzontalmente */
+  align-items: center;         /* verticalmente */
+  text-align: center;          /* testo centrato */
+  padding: 20px;               /*per responsive */
+  box-sizing: border-box;
+}
+
+/* Contenitore del testo e bottone */
+.contenuto-centrato {
+  display: flex;
+  flex-direction: column;      /* testo sopra e bottone sotto */
+  align-items: center;
+  gap: 30px;                   /* distanza tra testo e bottone */
+}
+
+/* Testo dentro il rettangolo */
+.rettangolo-giallo h2 {
+ font-family: 'EB Garamond', Garamond, serif;
+  font-weight: 400 ;
+  font-size: 48px;
+  color: #000;
+  max-width: 80%;              
+  line-height: 1.2;
+}
+
+/* Button "Approfondisci" */
+.btn-approfondisci {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 366px;
+  height: 76px;
+  background-color: #A27147;   /* marrone */
+  color: white;
+  text-decoration: none;
+  font-size: 44px;
+  border-radius: 17px;
+  
+}
+
+.btn-approfondisci:hover {
+  background-color: #3e2b22;   /* marrone più scuro al passaggio */
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .rettangolo-giallo h2 {
+    font-size: 36px;
+  }
+  .btn-approfondisci {
+    width: 280px;
+    height: 65px;
+    font-size: 20px;
+  }
+}
+
+/*responsività*/
+
+@media (max-width: 768px) {
+  .rettangolo-giallo {
+    height: auto;             /* altezza flessibile su mobile */
+    padding: 60px 20px;
+  }
+  .rettangolo-giallo h2 {
+    font-size: 28px;
+  }
+  .btn-approfondisci {
+    width: 220px;
+    height: 55px;
+    font-size: 18px;
+  }
+}
+/* Sezione ambiti */
+.ambiti {
+  background-color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.ambiti h2 {
+  font-family: 'EB Garamond', Garamond, serif;
+  font-weight: 400; /* Regular */
+  font-size: 40px;
+  margin-bottom: 60px;
+  color: #000;
+}
+
+/* Rettangoli gialli */
+.card-ambito {
+  width: 100%;
+  max-width: 1229px;
+  height: 394px;
+  margin: 0 auto 60px auto; /* centro + spazio tra le card */
+  background-color: #E0D79F;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px;
+  box-sizing: border-box;
+  gap: 40px; /* spazio tra immagine e testo */
+}
+
+/* Link dentro la card */
+.card-ambito a {
+  text-decoration: none !important; /* forza la rimozione della sottolineatura */
+  color: inherit; /* prende il colore dal p */
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Immagine dentro il rettangolo */
+.card-ambito img {
+  width: 455px;
+  height: 289px;
+  object-fit: cover;
+}
+/* Hover su tutta la card (immagine e testo) */
+.card-ambito a:hover img {
+  filter: brightness(70%);  /* l’immagine diventa più scura */
+}
+
+
+
+/* Testo accanto all’immagine */
+.card-ambito p {
+  font-family: 'EB Garamond', Garamond, serif;
+  font-weight: 400;
+  font-size: 40px;
+  color: #000;
+  text-align: left;
+  line-height: 1.4;
+  padding-left: 100px; /* serve per spostarlo più a sinistra */
+}
+
+/* Hover sul testo/link */
+.card-ambito a:hover p {
+  color: #84612e;
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .card-ambito {
+    flex-direction: column;  /* immagine sopra, testo sotto */
+    height: auto;
+    gap: 20px;
+  }
+  .card-ambito img {
+    width: 80%;
+    height: auto;
+  }
+  .card-ambito p {
+    font-size: 24px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .ambiti h2 {
+    font-size: 28px;
+  }
+  .card-ambito {
+    padding: 20px;
+    margin-bottom: 40px;
+  }
+  .card-ambito p {
+    font-size: 20px;
+  }
+}
+
+
+
+
+
+
+
+/* Testo centrato sotto immagine pagina STORIA DELL'ARTE*/
+.intro-text {
+  max-width: 935px; /* larghezza massima */
+  margin: 90px auto; /* centro orizzontale */
+  text-align: center;
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 32px; /* puoi ridurre o aumentare */
+  line-height: 1.4;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  margin-top: 110px;  /* per scendere un pochino */
+}
+
+.card {
+  width: 411px;
+  text-align: left;
+}
+
+.card a {
+  text-decoration: none;         /* senza sottolineatura */
+  color: #000;                
+  display: block;                /* così img e h3 stanno dentro lo stesso link */
+}
+
+.card img {
+  width: 100%;
+  height: 318px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: filter 0.3s ease;
+}
+
+.card a:hover img {
+  filter: brightness(70%);       /* effetto hover solo sull’immagine */
+}
+
+.card h3 {
+  margin-top: 10px;
+  font-family: "EB Garamond", serif;
+  font-weight: 400;
+  font-size: 20px;
+  
+}
+.card a :hover{
+  color: #84612e;
+
+
+
+}
+/* Sezione  rettangolo giallo ambito*/
+.scientifico {
+  margin-top:  100px; /* distacco dalla sezione sopra, delle card */
+}
+
+/* Titolo h2 */
+.scientifico h2 {
+  font-family: "Garamond", serif;
+  font-weight: 700;
+  font-size:30px;
+  text-align: left;
+  padding-top: 80px;   /* spinge solo il testo verso il basso */
+  margin-bottom: 20px; /* spazio tra h2 e rettangolo */
+  margin-left: 100px;  /* allineamento a sinistra come h3 */
+}
+
+/* Rettangolo giallo */
+.scientifico-box {
+  background-color: #E0D79F;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 40px;
+  width: 100%;
+  box-sizing: border-box;
+
+  margin-top: 0; /* nessun margine top */
+}
+
+/* Link cliccabile */
+.scientifico-card {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  gap: 40px;
+}
+
+/* Immagine */
+.scientifico-card img {
+  width: 455px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+/* Paragrafo cliccabile */
+.scientifico-card p {
+  font-family: "Garamond", serif;
+  font-size: 32px;
+  max-width: 500px;
+  line-height: 1.4;
+  margin-left: 90px;
+}
+
+/* Hover */
+.scientifico-card:hover img {
+  filter: brightness(0.8);
+}
+.scientifico-card:hover p {
+  color: #51490d;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .scientifico-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .scientifico-card {
+    flex-direction: column;
+  }
+
+  .scientifico h2 {
+    margin-left: 30px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* sezione ABOUT US*/
+
+
+/* HERO IMMAGINE + H1 */
+.about-hero {
+  position: relative;
+  width: 100%;
+  margin-top: 90px;
+}
+
+.about-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-hero h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 64px;
+  color: white;
+  text-align: center;
+ 
+
+}
+
+/* RETTANGOLO GIALLO */
+.about-background {
+  width: 100%;
+  background-color: #E0D79F; /* giallo chiaro */
+  padding: 60px 20px;         /* spazio interno sopra e sotto */
+  box-sizing: border-box;
+}
+/* SEZIONE CONTENUTI */
+.about-content {
+  max-width: 935px;   /* larghezza massima contenuti */
+  margin: 60px auto;  /* spazio tra hero e contenuti, centrato orizzontalmente */
+  padding: 0 20px;
+  text-align: left;
+}
+
+.about-content h2 {
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 32px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+
+
+
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .about-hero h1 {
+    font-size: 48px;
+  }
+  .about-content h2 {
+    font-size: 28px;
+  }
+  .about-content p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 36px;
+  }
+  .about-content h2 {
+    font-size: 24px;
+  }
+  .about-content p {
+    font-size: 16px;
+  }
+}
+
+
+/* Logo a sinistra */
+header .logo a {
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 28px;
+  color: rgb(82, 57, 22);           /* colore del testo */
+  text-decoration: none;  /* togli sottolineatura */
+}
+
+/* Effetto al passaggio del mouse */
+header .logo a:hover {
+  color: #f6e37d;         /* cambia colore al hover */
+}
+
+footer .footer-right a {
+    display: inline-block;
+    font-weight: 700 !important;   /* forza il grassetto */
+    text-align: right !important;  /* forza allineamento a destra */
+    color: black !important;
+    text-decoration: none !important;
+}
+/* FOOTER UNICO */
+footer {
+  background-color: white;  /* sfondo bianco */
+  padding: 20px 80px;       /* spazio sopra e sotto */
+  box-sizing: border-box;
+}
+
+.footer-container {
+  max-width: 1200px;        /* larghezza massima del contenitore */
+  margin-left: auto ;           /* centrato orizzontalmente */
+  display: flex;
+  justify-content: flex-end; /* spinge il link a destra */
+  align-items: center;
+}
+
+.footer-about {
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;         /* grassetto */
+  font-size: 20px;
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s ease;
+ 
+}
+
+.footer-about:hover {
+  color: #FFD700;           /* oro al passaggio del mouse */
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-container {
+    justify-content: center; /* su mobile centrato */
+  }
+  .footer-about {
+    font-size: 18px;
+  }
+}
